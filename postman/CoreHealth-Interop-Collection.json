@@ -384,7 +384,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n    \"resourceType\": \"MedicationRequest\",\n    \"status\": \"active\",\n    \"intent\": \"order\",\n    \"medicationCodeableConcept\": {\n        \"coding\": [\n            {\n                \"system\": \"http://www.whocc.no/atc\",\n                \"code\": \"A10BA02\",\n                \"display\": \"Metformin\"\n            }\n        ]\n    },\n    \"subject\": {\n        \"reference\": \"Patient/{{patient_id}}\"\n    },\n    \"encounter\": {\n        \"reference\": \"Encounter/{{encounter_id}}\"\n    },\n    \"dosageInstruction\": [\n        {\n            \"text\": \"500mg twice daily with meals\"\n        }\n    ]\n}"
+                            "raw": "{\n    \"resourceType\": \"MedicationRequest\",\n    \"status\": \"active\",\n    \"intent\": \"order\",\n    \"medicationCodeableConcept\": {\n        \"coding\": [\n            {\n                \"system\": \"http://www.whocc.no/atc\",\n                \"code\": \"A10BA02\",\n                \"display\": \"Metformin\"\n            }\n        ]\n    },\n    \"subject\": {\n        \"reference\": \"Patient/{{patient_id}}\"\n    },\n    \"encounter\": {\n        \"reference\": \"Encounter/{{encounter_id}}\"\n    },\n    \"dosageInstruction\": [\n        {\n            \"text\": \"500mg twice daily with meals\"\n        }\n    ],\n    \"dispenseRequest\": {\n        \"quantity\": {\n            \"value\": 30,\n            \"unit\": \"tablet\"\n        }\n    }\n}"
                         },
                         "url": {
                             "raw": "{{base_url}}/api/fhir/r4/MedicationRequest",

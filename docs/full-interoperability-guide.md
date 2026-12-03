@@ -71,9 +71,11 @@ Content-Type: application/fhir+json
   },
   "subject": { "reference": "Patient/492" },
   "encounter": { "reference": "Encounter/1017" },
-  "dosageInstruction": [{ "text": "500mg BD with meals" }]
+  "dosageInstruction": [{ "text": "500mg BD with meals" }],
+  "dispenseRequest": { "quantity": { "value": 30, "unit": "tablet" } }
 }
 ```
+`dispenseRequest.quantity.value` is the quantity to dispense, in the product's base unit. When the hospital bills prescriptions at ordering (Hospital Config, `pharmacy_requires_billing` off) it is **required**: the prescription is billed on creation from it, and without it the server answers `422 {"code": "qty_required"}`.
 
 ---
 

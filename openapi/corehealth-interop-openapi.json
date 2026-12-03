@@ -799,14 +799,60 @@
     "/api/fhir/r4/MedicationRequest": {
       "post": {
         "summary": "Prescribe Medication via WHO ATC (Proxies EncounterController@addSinglePrescriptionRequest)",
+        "description": "dispenseRequest.quantity.value is the quantity to dispense in the product's base unit (tablets, ml...). It is required when the hospital bills prescriptions at ordering (Hospital Config, pharmacy_requires_billing off): the prescription is then billed on creation from that quantity. Without it the server answers 422 with code qty_required.",
         "security": [
           {
             "SanctumBearerAuth": []
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/fhir+json": {
+              "schema": {
+                "type": "object",
+                "required": ["resourceType", "medicationCodeableConcept", "subject"],
+                "properties": {
+                  "resourceType": { "type": "string", "enum": ["MedicationRequest"] },
+                  "medicationCodeableConcept": { "type": "object", "description": "WHO ATC coding (system http://www.whocc.no/atc)" },
+                  "subject": { "type": "object", "properties": { "reference": { "type": "string", "example": "Patient/123" } } },
+                  "encounter": { "type": "object", "properties": { "reference": { "type": "string", "example": "Encounter/456" } } },
+                  "dosageInstruction": { "type": "array", "items": { "type": "object", "properties": { "text": { "type": "string" } } } },
+                  "dispenseRequest": {
+                    "type": "object",
+                    "properties": {
+                      "quantity": {
+                        "type": "object",
+                        "properties": {
+                          "value": { "type": "number", "minimum": 1, "example": 30 },
+                          "unit": { "type": "string", "example": "tablet" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": "Created MedicationRequest"
+          },
+          "422": {
+            "description": "Prescriptions are billed at ordering and no quantity was given (code qty_required)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": false },
+                    "code": { "type": "string", "example": "qty_required" },
+                    "message": { "type": "string" }
+                  }
+                }
+              }
+            }
           }
         }
       }
